@@ -1,0 +1,103 @@
+<!-- HERE AND NOW AI Branded Header -->
+<header class="brand-header">
+  <div class="header-content">
+    <div class="brand-logo">
+      <img [src]="logoUrl()" alt="HERE AND NOW AI Logo" class="logo-image">
+      <div class="brand-text">
+        <h1 class="brand-title">{{ title() }}</h1>
+        <p class="brand-slogan">{{ slogan() }}</p>
+      </div>
+    </div>
+    <div class="header-contact">
+      <div class="contact-item">
+        <mat-icon>phone</mat-icon>
+        <span>{{ mobile() }}</span>
+      </div>
+      <div class="contact-item">
+        <mat-icon>email</mat-icon>
+        <span>{{ email() }}</span>
+      </div>
+      <div class="contact-item">
+        <mat-icon>language</mat-icon>
+        <a [href]="website()" target="_blank">{{ website() }}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<mat-toolbar color="primary" class="app-toolbar">
+  <mat-toolbar-row>
+    <span class="app-title">{{ subtitle() }}</span>
+    <span class="spacer"></span>
+    <nav class="app-nav">
+      <a mat-button routerLink="/dashboard" routerLinkActive="active">
+        <mat-icon>dashboard</mat-icon>
+        Dashboard
+      </a>
+      <a mat-button routerLink="/participants" routerLinkActive="active">
+        <mat-icon>people</mat-icon>
+        Participants
+      </a>
+    </nav>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<main class="app-content">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- HERE AND NOW AI Branded Footer -->
+<footer class="brand-footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>{{ title() }}</h3>
+      <p>{{ slogan() }}</p>
+      <div class="footer-contact">
+        <div class="contact-row">
+          <mat-icon>phone</mat-icon>
+          <span>{{ mobile() }}</span>
+        </div>
+        <div class="contact-row">
+          <mat-icon>email</mat-icon>
+          <span>{{ email() }}</span>
+        </div>
+        <div class="contact-row">
+          <mat-icon>language</mat-icon>
+          <a [href]="website()" target="_blank">{{ website() }}</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Social Media</h4>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/hereandnowai/" target="_blank" mat-icon-button>
+          <mat-icon>linkedin</mat-icon>
+        </a>
+        <a href="https://github.com/hereandnowai" target="_blank" mat-icon-button>
+          <mat-icon>code</mat-icon>
+        </a>
+        <a href="https://youtube.com/@hereandnow_ai" target="_blank" mat-icon-button>
+          <mat-icon>play_circle</mat-icon>
+        </a>
+        <a href="https://x.com/hereandnow_ai" target="_blank" mat-icon-button>
+          <mat-icon>alternate_email</mat-icon>
+        </a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <div class="footer-nav">
+        <a routerLink="/dashboard">Dashboard</a>
+        <a routerLink="/participants">Participants</a>
+        <a href="https://hereandnowai.com/blog" target="_blank">Blog</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copyright">
+      <p>&copy; {{ getCurrentYear() }} HERE AND NOW AI. All rights reserved.</p>
+      <p class="footer-slogan">{{ slogan() }}</p>
+    </div>
+  </div>
+</footer>
+

@@ -1,0 +1,251 @@
+<div class="form-container">
+  <mat-card class="participant-form-card">
+    <!-- Header -->
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>{{ isViewMode() ? 'visibility' : isEditMode() ? 'edit' : 'person_add' }}</mat-icon>
+        {{ isViewMode() ? 'View Participant' : isEditMode() ? 'Edit Participant' : 'Add New Participant' }}
+      </mat-card-title>
+      <mat-card-subtitle>
+        {{ isViewMode() ? 'Participant details' : isEditMode() ? 'Update participant information' : 'Enter participant details below' }}
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading()" class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>{{ isEditMode() ? 'Loading participant...' : 'Saving participant...' }}</p>
+    </div>
+
+    <!-- Form Content -->
+    <mat-card-content *ngIf="!isLoading()">
+      <form [formGroup]="participantForm" (ngSubmit)="onSubmit()">
+        
+        <!-- Basic Information Section -->
+        <div class="form-section">
+          <h3 class="section-title">
+            <mat-icon>person</mat-icon>
+            Basic Information
+          </h3>
+          
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Full Name</mat-label>
+              <input matInput formControlName="name" placeholder="Enter full name">
+              <mat-icon matSuffix>person</mat-icon>
+              <mat-error>{{ getErrorMessage('name') }}</mat-error>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="email" placeholder="Enter email address">
+              <mat-icon matSuffix>email</mat-icon>
+              <mat-error>{{ getErrorMessage('email') }}</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="form-field phone-country-field">
+              <mat-label>Country</mat-label>
+              <mat-select formControlName="whatsapp_country" (selectionChange)="onCountryChange()">
+                <mat-option *ngFor="let country of countries" [value]="country.code">
+                  <div class="country-option">
+                    <span class="country-flag">{{ country.flag }}</span>
+                    <span class="country-name">{{ country.name }}</span>
+                    <span class="country-code">({{ country.countryCode }})</span>
+                  </div>
+                </mat-option>
+              </mat-select>
+              <mat-icon matSuffix>flag</mat-icon>
+              <mat-error>{{ getErrorMessage('whatsapp_country') }}</mat-error>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline" class="form-field phone-number-field">
+              <mat-label>WhatsApp Number</mat-label>
+              <input matInput 
+                     formControlName="whatsapp" 
+                     [placeholder]="getPhonePlaceholder()"
+                     [maxlength]="getPhoneMaxLength()"
+                     (input)="onPhoneInput($event)">
+              <span matPrefix class="country-prefix">{{ getSelectedCountryCode() }}&nbsp;</span>
+              <mat-icon matSuffix>phone</mat-icon>
+              <mat-error>{{ getErrorMessage('whatsapp') }}</mat-error>
+              <mat-hint *ngIf="getSelectedCountry()">
+                Format: {{ getSelectedCountryCode() }}{{ getPhonePlaceholder() }}
+              </mat-hint>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="email" placeholder="Enter email address">
+              <mat-icon matSuffix>email</mat-icon>
+              <mat-error>{{ getErrorMessage('email') }}</mat-error>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Outcome</mat-label>
+              <mat-select formControlName="outcome">
+                <mat-option value="Pending">Pending</mat-option>
+                <mat-option value="Passed">Passed</mat-option>
+                <mat-option value="Failed">Failed</mat-option>
+                <mat-option value="In Progress">In Progress</mat-option>
+              </mat-select>
+              <mat-icon matSuffix>flag</mat-icon>
+              <mat-error>{{ getErrorMessage('outcome') }}</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <!-- Professional Profiles Section -->
+        <div class="form-section">
+          <h3 class="section-title">
+            <mat-icon>link</mat-icon>
+            Professional Profiles
+          </h3>
+          
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>LinkedIn Profile</mat-label>
+              <input matInput formControlName="linkedin" placeholder="https://linkedin.com/in/username">
+              <mat-icon matSuffix>link</mat-icon>
+              <mat-error>{{ getErrorMessage('linkedin') }}</mat-error>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>GitHub ID</mat-label>
+              <input matInput formControlName="github_id" placeholder="github_username">
+              <mat-icon matSuffix>code</mat-icon>
+              <mat-error>{{ getErrorMessage('github_id') }}</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <!-- Skills Assessment Section -->
+        <div class="form-section">
+          <h3 class="section-title">
+            <mat-icon>star</mat-icon>
+            Skills Assessment (1-10 scale)
+          </h3>
+          
+          <div class="skills-grid">
+            <!-- Python Skill -->
+            <div class="skill-item">
+              <label class="skill-label">Python</label>
+              <mat-form-field appearance="outline" class="skill-field">
+                <mat-label>Level (1-10)</mat-label>
+                <mat-select formControlName="python_skill">
+                  <mat-option *ngFor="let level of [1,2,3,4,5,6,7,8,9,10]" [value]="level">
+                    {{ level }} - {{ getSkillLevelText(level) }}
+                  </mat-option>
+                </mat-select>
+                <mat-error>{{ getErrorMessage('python_skill') }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Angular Skill -->
+            <div class="skill-item">
+              <label class="skill-label">Angular</label>
+              <mat-form-field appearance="outline" class="skill-field">
+                <mat-label>Level (1-10)</mat-label>
+                <mat-select formControlName="angular_skill">
+                  <mat-option *ngFor="let level of [1,2,3,4,5,6,7,8,9,10]" [value]="level">
+                    {{ level }} - {{ getSkillLevelText(level) }}
+                  </mat-option>
+                </mat-select>
+                <mat-error>{{ getErrorMessage('angular_skill') }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- JavaScript Skill -->
+            <div class="skill-item">
+              <label class="skill-label">JavaScript</label>
+              <mat-form-field appearance="outline" class="skill-field">
+                <mat-label>Level (1-10)</mat-label>
+                <mat-select formControlName="javascript_skill">
+                  <mat-option *ngFor="let level of [1,2,3,4,5,6,7,8,9,10]" [value]="level">
+                    {{ level }} - {{ getSkillLevelText(level) }}
+                  </mat-option>
+                </mat-select>
+                <mat-error>{{ getErrorMessage('javascript_skill') }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- HTML Skill -->
+            <div class="skill-item">
+              <label class="skill-label">HTML</label>
+              <mat-form-field appearance="outline" class="skill-field">
+                <mat-label>Level (1-10)</mat-label>
+                <mat-select formControlName="html_skill">
+                  <mat-option *ngFor="let level of [1,2,3,4,5,6,7,8,9,10]" [value]="level">
+                    {{ level }} - {{ getSkillLevelText(level) }}
+                  </mat-option>
+                </mat-select>
+                <mat-error>{{ getErrorMessage('html_skill') }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- CSS Skill -->
+            <div class="skill-item">
+              <label class="skill-label">CSS</label>
+              <mat-form-field appearance="outline" class="skill-field">
+                <mat-label>Level (1-10)</mat-label>
+                <mat-select formControlName="css_skill">
+                  <mat-option *ngFor="let level of [1,2,3,4,5,6,7,8,9,10]" [value]="level">
+                    {{ level }} - {{ getSkillLevelText(level) }}
+                  </mat-option>
+                </mat-select>
+                <mat-error>{{ getErrorMessage('css_skill') }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Java Skill -->
+            <div class="skill-item">
+              <label class="skill-label">Java</label>
+              <mat-form-field appearance="outline" class="skill-field">
+                <mat-label>Level (1-10)</mat-label>
+                <mat-select formControlName="java_skill">
+                  <mat-option *ngFor="let level of [1,2,3,4,5,6,7,8,9,10]" [value]="level">
+                    {{ level }} - {{ getSkillLevelText(level) }}
+                  </mat-option>
+                </mat-select>
+                <mat-error>{{ getErrorMessage('java_skill') }}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <mat-card-actions class="form-actions">
+          <button mat-button type="button" (click)="onCancel()">
+            <mat-icon>{{ isViewMode() ? 'arrow_back' : 'cancel' }}</mat-icon>
+            {{ isViewMode() ? 'Back' : 'Cancel' }}
+          </button>
+          
+          <!-- View Mode Actions -->
+          <div *ngIf="isViewMode()">
+            <button mat-raised-button 
+                    color="primary" 
+                    type="button"
+                    (click)="onEdit()">
+              <mat-icon>edit</mat-icon>
+              Edit Participant
+            </button>
+          </div>
+          
+          <!-- Create/Edit Mode Actions -->
+          <div *ngIf="!isViewMode()">
+            <button mat-raised-button 
+                    color="primary" 
+                    type="submit"
+                    [disabled]="participantForm.invalid || isLoading()">
+              <mat-icon>{{ isEditMode() ? 'save' : 'add' }}</mat-icon>
+              {{ isEditMode() ? 'Update' : 'Create' }} Participant
+            </button>
+          </div>
+        </mat-card-actions>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

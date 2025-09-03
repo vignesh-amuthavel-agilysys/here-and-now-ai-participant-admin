@@ -1,0 +1,185 @@
+<div class="participants-list-container">
+  <!-- Header -->
+  <div class="list-header">
+    <div class="header-title">
+      <h1>Participants</h1>
+      <p>Manage participant information and track their progress</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" (click)="createParticipant()">
+        <mat-icon>add</mat-icon>
+        Add Participant
+      </button>
+      <button mat-icon-button (click)="refresh()" [disabled]="loading()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-container">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search participants...</mat-label>
+      <input matInput 
+             placeholder="Search by name, email, or GitHub ID"
+             [value]="searchQuery()"
+             (input)="onSearch($event)">
+      <mat-icon matPrefix>search</mat-icon>
+      @if (searchQuery()) {
+        <button matSuffix mat-icon-button (click)="clearSearch()">
+          <mat-icon>clear</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+  </div>
+
+  <!-- Loading Indicator -->
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Loading participants...</p>
+    </div>
+  }
+
+  <!-- Empty State -->
+  @if (!loading() && filteredParticipants().length === 0 && !searchQuery()) {
+    <div class="empty-state">
+      <mat-icon>people_outline</mat-icon>
+      <h2>No participants yet</h2>
+      <p>Get started by adding your first participant</p>
+      <button mat-raised-button color="primary" (click)="createParticipant()">
+        <mat-icon>add</mat-icon>
+        Add First Participant
+      </button>
+    </div>
+  }
+
+  <!-- No Search Results -->
+  @if (!loading() && filteredParticipants().length === 0 && searchQuery()) {
+    <div class="empty-state">
+      <mat-icon>search_off</mat-icon>
+      <h2>No results found</h2>
+      <p>No participants match your search criteria</p>
+      <button mat-button (click)="clearSearch()">Clear Search</button>
+    </div>
+  }
+
+  <!-- Participants Table -->
+  @if (!loading() && filteredParticipants().length > 0) {
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" class="participants-table" matSort>
+        
+        <!-- Name Column -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+          <td mat-cell *matCellDef="let participant">
+            <div class="participant-name">
+              <strong>{{ participant.name }}</strong>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Email Column -->
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+          <td mat-cell *matCellDef="let participant">
+            <div class="email-cell">
+              <span>{{ participant.email }}</span>
+              <button mat-icon-button 
+                      matTooltip="Copy email" 
+                      (click)="copyEmail(participant.email); $event.stopPropagation()">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- WhatsApp Column -->
+        <ng-container matColumnDef="whatsapp">
+          <th mat-header-cell *matHeaderCellDef>WhatsApp</th>
+          <td mat-cell *matCellDef="let participant">
+            <div class="whatsapp-cell">
+              <span>{{ participant.whatsapp }}</span>
+              <button mat-icon-button 
+                      matTooltip="Open WhatsApp chat" 
+                      (click)="openWhatsApp(participant.whatsapp); $event.stopPropagation()">
+                <mat-icon>chat</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- LinkedIn Column -->
+        <ng-container matColumnDef="linkedin">
+          <th mat-header-cell *matHeaderCellDef>LinkedIn</th>
+          <td mat-cell *matCellDef="let participant">
+            @if (participant.linkedin) {
+              <button mat-icon-button 
+                      matTooltip="Open LinkedIn profile" 
+                      (click)="openLinkedIn(participant.linkedin); $event.stopPropagation()">
+                <mat-icon>link</mat-icon>
+              </button>
+            } @else {
+              <span class="text-muted">-</span>
+            }
+          </td>
+        </ng-container>
+
+        <!-- GitHub Column -->
+        <ng-container matColumnDef="github_id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>GitHub</th>
+          <td mat-cell *matCellDef="let participant">
+            <div class="github-cell">
+              <mat-icon>code</mat-icon>
+              <span>{{ participant.github_id }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Created Date Column -->
+        <ng-container matColumnDef="created_at">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Created</th>
+          <td mat-cell *matCellDef="let participant">
+            <span class="date-cell">{{ formatDate(participant.created_at) }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let participant">
+            <div class="actions-cell">
+              <button mat-icon-button 
+                      matTooltip="View details" 
+                      (click)="viewParticipant(participant); $event.stopPropagation()">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button mat-icon-button 
+                      matTooltip="Edit participant" 
+                      (click)="editParticipant(participant); $event.stopPropagation()">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button 
+                      matTooltip="Delete participant" 
+                      color="warn"
+                      (click)="deleteParticipant(participant); $event.stopPropagation()">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" 
+            class="participant-row" 
+            (click)="viewParticipant(row)"></tr>
+      </table>
+
+      <!-- Paginator -->
+      <mat-paginator [pageSizeOptions]="[5, 10, 20]" 
+                     showFirstLastButtons
+                     aria-label="Select page of participants">
+      </mat-paginator>
+    </div>
+  }
+</div>

@@ -1,0 +1,202 @@
+/* Global Styles - HERE AND NOW AI Branded Material Design */
+
+/* You can add global styles to this file, and also import other style files */
+html, body { 
+  height: 100%; 
+  margin: 0;
+  padding: 0;
+  font-family: Roboto, sans-serif;
+}
+
+/* HERE AND NOW AI Brand Colors */
+:root {
+  --brand-primary: #FFDF00;
+  --brand-secondary: #004040;
+  --brand-primary-light: rgba(255, 223, 0, 0.1);
+  --brand-secondary-light: rgba(0, 64, 64, 0.1);
+  --primary-color: #FFDF00; // Material Design primary
+  --accent-color: #004040;  // Material Design accent
+  --warn-color: #f44336;
+  --background-color: #fafafa;
+}
+
+body {
+  background-color: var(--background-color);
+}
+
+// Apply brand colors globally
+.mat-toolbar.mat-primary {
+  background: linear-gradient(90deg, var(--brand-primary) 0%, #f0c800 100%) !important;
+  color: var(--brand-secondary) !important;
+}
+
+.mat-button-base.mat-primary {
+  background-color: var(--brand-primary) !important;
+  color: var(--brand-secondary) !important;
+  
+  &:hover {
+    background-color: #e6c600 !important;
+  }
+}
+
+.mat-form-field.mat-focused .mat-form-field-label {
+  color: var(--brand-secondary) !important;
+}
+
+.mat-form-field.mat-focused .mat-form-field-underline .mat-form-field-ripple,
+.mat-form-field.mat-focused .mat-form-field-outline-thick {
+  background-color: var(--brand-secondary) !important;
+  color: var(--brand-secondary) !important;
+}
+
+/* Utility classes */
+.full-width {
+  width: 100%;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}
+
+.p-16 {
+  padding: 16px;
+}
+
+.p-24 {
+  padding: 24px;
+}
+
+/* Loading spinner styles */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+/* Empty state styles */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px;
+  text-align: center;
+  
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+  
+  h2 {
+    margin-bottom: 8px;
+    color: rgba(0, 0, 0, 0.54);
+  }
+  
+  p {
+    color: rgba(0, 0, 0, 0.38);
+    margin-bottom: 24px;
+  }
+}
+
+/* Form styles */
+.form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px;
+  
+  .form-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+    
+    .form-field {
+      flex: 1;
+    }
+  }
+}
+
+/* Card styles */
+.dashboard-card {
+  margin-bottom: 24px;
+  
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    
+    h3 {
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+  
+  .card-content {
+    padding: 24px;
+  }
+}
+
+/* KPI Card styles */
+.kpi-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+  
+  .kpi-card {
+    text-align: center;
+    padding: 24px 16px;
+    
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+    }
+    
+    .kpi-label {
+      color: rgba(0, 0, 0, 0.54);
+      font-size: 0.875rem;
+    }
+  }
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .form-container {
+    padding: 16px;
+  }
+  
+  .dashboard-card .card-content {
+    padding: 16px;
+  }
+  
+  .kpi-cards {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    
+    .kpi-card {
+      padding: 16px 12px;
+      
+      .kpi-value {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}

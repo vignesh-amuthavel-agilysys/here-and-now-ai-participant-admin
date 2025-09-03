@@ -1,0 +1,719 @@
+.participants-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+// Header styles
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  
+  .header-title {
+    h1 {
+      margin: 0 0 8px 0;
+      color: rgba(0, 0, 0, 0.87);
+      font-weight: 500;
+    }
+    
+    p {
+      margin: 0;
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 14px;
+    }
+  }
+  
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+}
+
+// Search container
+.search-container {
+  margin-bottom: 24px;
+  
+  .search-field {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+// Modern table container with HERE AND NOW AI branding
+.table-container {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  border: 3px solid #FFDF00; // HERE AND NOW AI primary color
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 64, 64, 0.1), // Using secondary color for shadow
+    0 10px 10px -5px rgba(255, 223, 0, 0.1), // Using primary color for shadow
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  
+  // Beautiful outer glow effect with brand colors
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    background: linear-gradient(135deg, 
+      rgba(255, 223, 0, 0.4) 0%,   // Primary yellow
+      rgba(0, 64, 64, 0.3) 25%,    // Secondary dark teal
+      rgba(255, 223, 0, 0.2) 50%,  // Primary yellow (lighter)
+      rgba(0, 64, 64, 0.4) 75%,    // Secondary dark teal
+      rgba(255, 223, 0, 0.3) 100%);// Primary yellow
+    border-radius: 20px;
+    z-index: -1;
+    filter: blur(8px);
+    opacity: 0.7;
+  }
+  
+  // Inner highlight border with brand colors
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 1px solid rgba(255, 223, 0, 0.3); // Primary color border
+    border-radius: 13px;
+    pointer-events: none;
+  }
+}
+
+// Beautiful table styles with modern borders
+.participants-table {
+  width: 100%;
+  background: linear-gradient(145deg, #fafafa 0%, #ffffff 100%);
+  
+  .mat-mdc-header-row {
+    background: linear-gradient(135deg, #004040 0%, #003535 100%); // HERE AND NOW AI secondary color
+    border-bottom: 3px solid #FFDF00; // HERE AND NOW AI primary color
+    position: relative;
+    
+    // Add subtle shadow under header with brand colors
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255, 223, 0, 0.3), transparent);
+    }
+    
+    .mat-mdc-header-cell {
+      font-weight: 700;
+      color: #FFDF00; // HERE AND NOW AI primary color for text
+      font-size: 15px;
+      border-bottom: none;
+      padding: 20px 24px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      letter-spacing: 0.5px;
+      
+      &:first-child {
+        padding-left: 32px;
+        border-radius: 16px 0 0 0;
+      }
+      
+      &:last-child {
+        padding-right: 32px;
+        border-radius: 0 16px 0 0;
+      }
+      
+      // Add subtle separator between headers
+      &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 20%;
+        bottom: 20%;
+        width: 1px;
+        background: rgba(255, 223, 0, 0.4); // Primary color separator
+      }
+    }
+  }
+  
+  .mat-mdc-row {
+    border-bottom: 2px solid rgba(255, 223, 0, 0.2); // Primary color for borders
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    background: #ffffff;
+    
+    // Beautiful alternating row colors - using secondary color for better contrast
+    &:nth-child(even) {
+      background: rgba(0, 64, 64, 0.03); // Very light secondary teal color - more subtle
+    }
+    
+    &:last-child {
+      border-bottom: none;
+      
+      .mat-mdc-cell {
+        &:first-child {
+          border-radius: 0 0 0 13px;
+        }
+        &:last-child {
+          border-radius: 0 0 13px 0;
+        }
+      }
+    }
+    
+    .mat-mdc-cell {
+      padding: 24px;
+      font-size: 14px;
+      line-height: 1.5;
+      border-right: 1px solid rgba(255, 223, 0, 0.15); // Primary color for cell borders
+      
+      &:first-child {
+        padding-left: 32px;
+        border-left: 4px solid transparent;
+      }
+      
+      &:last-child {
+        padding-right: 32px;
+        border-right: none;
+      }
+    }
+  }
+  
+  .participant-row {
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    
+    // Beautiful hover effects with stronger contrast
+    &:hover {
+      background: linear-gradient(135deg, 
+        rgba(255, 223, 0, 0.15) 0%,  // Primary yellow - stronger opacity
+        rgba(255, 223, 0, 0.25) 50%, // Primary yellow - much stronger
+        rgba(255, 223, 0, 0.15) 100%) !important; // Primary yellow
+      
+      // Animated left accent border with secondary color
+      .mat-mdc-cell:first-child {
+        border-left-color: #004040; // Secondary dark teal
+        border-left-width: 4px;
+      }
+      
+      // Beautiful shadow effect with brand colors
+      box-shadow: 
+        inset 0 1px 0 rgba(255, 223, 0, 0.3), // Primary color highlight - stronger
+        0 8px 25px rgba(0, 64, 64, 0.2),      // Secondary color shadow - stronger
+        0 4px 10px rgba(255, 223, 0, 0.15);   // Primary color shadow - stronger
+        
+      transform: translateY(-2px);
+      
+      // Sliding underline effect with brand gradient
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 32px;
+        right: 32px;
+        height: 3px;
+        background: linear-gradient(90deg, #FFDF00, #004040, #FFDF00); // Brand gradient
+        transform: scaleX(1);
+        transition: transform 0.3s ease;
+      }
+    }
+    
+    // Subtle ripple effect on click with brand colors
+    &:active {
+      background: linear-gradient(135deg, 
+        rgba(255, 223, 0, 0.15) 0%,  // Primary yellow
+        rgba(255, 223, 0, 0.20) 50%, // Primary yellow (stronger)
+        rgba(255, 223, 0, 0.15) 100%) !important; // Primary yellow
+      transform: translateY(0px);
+      box-shadow: 
+        inset 0 2px 4px rgba(255, 223, 0, 0.2), // Primary color
+        0 2px 8px rgba(0, 64, 64, 0.3);         // Secondary color
+    }
+    
+    &:focus {
+      outline: 3px solid rgba(255, 223, 0, 0.4); // Primary color focus
+      outline-offset: -3px;
+      background: linear-gradient(135deg, 
+        rgba(255, 223, 0, 0.1) 0%,   // Primary yellow
+        rgba(255, 223, 0, 0.15) 50%, // Primary yellow
+        rgba(255, 223, 0, 0.1) 100%) !important; // Primary yellow
+    }
+    
+    // Reset underline on non-hover
+    &:not(:hover)::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      right: 50%;
+      height: 3px;
+      background: transparent;
+      transform: scaleX(0);
+      transition: all 0.3s ease;
+    }
+  }
+  
+  .participant-name {
+    strong {
+      color: rgba(0, 0, 0, 0.87);
+      font-weight: 600;
+      font-size: 15px;
+    }
+  }
+  
+  .email-cell,
+  .whatsapp-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 160px;
+    gap: 12px;
+    
+    span {
+      font-size: 14px;
+      color: rgba(0, 0, 0, 0.87);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      flex: 1;
+      min-width: 0; // Allow text to shrink
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    button {
+      opacity: 0;
+      transition: all 0.2s ease;
+      min-width: 32px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      flex-shrink: 0; // Prevent button from shrinking
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      &.copy-btn {
+        color: #1976d2;
+        
+        &:hover {
+          background: linear-gradient(135deg, rgba(25, 118, 210, 0.1), rgba(25, 118, 210, 0.15));
+          box-shadow: 0 2px 4px rgba(25, 118, 210, 0.2);
+        }
+      }
+      
+      &.whatsapp-btn {
+        color: #25d366;
+        
+        &:hover {
+          background: linear-gradient(135deg, rgba(37, 211, 102, 0.1), rgba(37, 211, 102, 0.15));
+          box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+      }
+      
+      &.linkedin-btn {
+        color: #0a66c2;
+        
+        &:hover {
+          background: linear-gradient(135deg, rgba(10, 102, 194, 0.1), rgba(10, 102, 194, 0.15));
+          box-shadow: 0 2px 4px rgba(10, 102, 194, 0.2);
+        }
+      }
+    }
+  }
+  
+  .github-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      color: #333;
+    }
+    
+    span {
+      font-family: 'SFMono-Regular', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+      font-size: 13px;
+      color: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.04);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+  }
+  
+  .date-cell {
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.6);
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .actions-cell {
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transition: all 0.2s ease;
+    justify-content: flex-end;
+    align-items: center;
+    
+    button {
+      min-width: 36px;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      &.view-btn {
+        color: #1976d2;
+        
+        &:hover {
+          background: linear-gradient(135deg, rgba(25, 118, 210, 0.1), rgba(25, 118, 210, 0.15));
+          box-shadow: 0 2px 4px rgba(25, 118, 210, 0.2);
+        }
+      }
+      
+      &.edit-btn {
+        color: #f57c00;
+        
+        &:hover {
+          background: linear-gradient(135deg, rgba(245, 124, 0, 0.1), rgba(245, 124, 0, 0.15));
+          box-shadow: 0 2px 4px rgba(245, 124, 0, 0.2);
+        }
+      }
+      
+      &.delete-btn {
+        color: #d32f2f;
+        
+        &:hover {
+          background: linear-gradient(135deg, rgba(211, 47, 47, 0.1), rgba(211, 47, 47, 0.15));
+          box-shadow: 0 2px 4px rgba(211, 47, 47, 0.2);
+        }
+      }
+      
+      mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+  
+  .text-muted {
+    color: rgba(0, 0, 0, 0.38);
+    font-style: italic;
+    font-size: 13px;
+  }
+}
+
+// Show action buttons on row hover with staggered animation
+.participant-row:hover {
+  .email-cell button,
+  .whatsapp-cell button {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .actions-cell {
+    opacity: 1;
+    
+    button {
+      &:nth-child(1) { transition-delay: 0.05s; }
+      &:nth-child(2) { transition-delay: 0.1s; }
+      &:nth-child(3) { transition-delay: 0.15s; }
+    }
+  }
+}
+
+// Enhanced table visual improvements with brand colors
+.participants-table {
+  // Add beautiful inner shadow to table with brand colors
+  box-shadow: inset 0 2px 4px rgba(255, 223, 0, 0.1); // Primary color shadow
+  
+  // Enhanced cell borders with brand color gradients
+  .mat-mdc-cell {
+    border-bottom: 1px solid transparent;
+    background-image: 
+      linear-gradient(90deg, transparent 0%, rgba(255, 223, 0, 0.1) 50%, transparent 100%); // Primary color
+    background-position: 0 100%;
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+  }
+}
+
+// Add loading shimmer effect and gradient animations
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.loading-row {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+// Beautiful pulsing glow animation for table container with brand colors
+@keyframes pulseGlow {
+  0%, 100% { 
+    filter: blur(8px);
+    opacity: 0.7;
+  }
+  50% { 
+    filter: blur(12px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes brandGradientShift {
+  0% { 
+    background: linear-gradient(135deg, 
+      rgba(255, 223, 0, 0.4) 0%,   
+      rgba(0, 64, 64, 0.3) 25%,    
+      rgba(255, 223, 0, 0.2) 50%,  
+      rgba(0, 64, 64, 0.4) 75%,    
+      rgba(255, 223, 0, 0.3) 100%);
+  }
+  50% { 
+    background: linear-gradient(135deg, 
+      rgba(0, 64, 64, 0.4) 0%,    
+      rgba(255, 223, 0, 0.3) 25%, 
+      rgba(0, 64, 64, 0.2) 50%,   
+      rgba(255, 223, 0, 0.4) 75%, 
+      rgba(0, 64, 64, 0.3) 100%); 
+  }
+  100% { 
+    background: linear-gradient(135deg, 
+      rgba(255, 223, 0, 0.4) 0%,   
+      rgba(0, 64, 64, 0.3) 25%,    
+      rgba(255, 223, 0, 0.2) 50%,  
+      rgba(0, 64, 64, 0.4) 75%,    
+      rgba(255, 223, 0, 0.3) 100%);
+  }
+}
+
+.table-container::before {
+  animation: pulseGlow 4s ease-in-out infinite, brandGradientShift 6s ease-in-out infinite;
+}
+
+// Loading state
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 24px;
+  
+  p {
+    margin-top: 16px;
+    color: rgba(0, 0, 0, 0.6);
+  }
+}
+
+// Empty state
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 24px;
+  text-align: center;
+  
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 24px;
+    color: rgba(0, 0, 0, 0.38);
+  }
+  
+  h2 {
+    margin: 0 0 8px 0;
+    color: rgba(0, 0, 0, 0.6);
+    font-weight: 400;
+  }
+  
+  p {
+    margin: 0 0 24px 0;
+    color: rgba(0, 0, 0, 0.54);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .participants-list-container {
+    padding: 16px;
+  }
+  
+  .list-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+    
+    .header-actions {
+      justify-content: center;
+    }
+  }
+  
+  .search-container .search-field {
+    max-width: none;
+  }
+  
+  .table-container {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+  
+  // Improve mobile table layout
+  .participants-table {
+    .mat-mdc-header-row .mat-mdc-header-cell {
+      padding: 12px 16px;
+      font-size: 13px;
+      
+      &:first-child { padding-left: 20px; }
+      &:last-child { padding-right: 20px; }
+    }
+    
+    .mat-mdc-row .mat-mdc-cell {
+      padding: 16px;
+      
+      &:first-child { padding-left: 20px; }
+      &:last-child { padding-right: 20px; }
+    }
+    
+    // Hide less important columns on tablets
+    .mat-column-linkedin,
+    .mat-column-created_at {
+      display: none;
+    }
+    
+    .mat-column-whatsapp {
+      min-width: 140px;
+    }
+    
+    .email-cell,
+    .whatsapp-cell {
+      min-width: auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      
+      span {
+        font-size: 13px;
+      }
+      
+      button {
+        opacity: 1;
+        align-self: flex-end;
+      }
+    }
+    
+    .github-cell {
+      span {
+        font-size: 12px;
+        padding: 3px 6px;
+      }
+    }
+    
+    .actions-cell {
+      opacity: 1;
+      gap: 6px;
+      
+      button {
+        min-width: 32px;
+        height: 32px;
+        
+        mat-icon {
+          font-size: 16px;
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+    
+    .participant-row:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .participants-list-container {
+    padding: 12px;
+  }
+  
+  .table-container {
+    border-radius: 6px;
+  }
+  
+  .participants-table {
+    .mat-mdc-header-row .mat-mdc-header-cell {
+      padding: 10px 12px;
+      font-size: 12px;
+      
+      &:first-child { padding-left: 16px; }
+      &:last-child { padding-right: 16px; }
+    }
+    
+    .mat-mdc-row .mat-mdc-cell {
+      padding: 12px;
+      
+      &:first-child { padding-left: 16px; }
+      &:last-child { padding-right: 16px; }
+    }
+    
+    // Hide additional columns on phones
+    .mat-column-whatsapp,
+    .mat-column-github_id {
+      display: none;
+    }
+    
+    .participant-name strong {
+      font-size: 14px;
+    }
+    
+    .email-cell {
+      span {
+        font-size: 12px;
+        word-break: break-all;
+      }
+    }
+    
+    .actions-cell {
+      gap: 4px;
+      
+      button {
+        min-width: 28px;
+        height: 28px;
+        
+        mat-icon {
+          font-size: 14px;
+          width: 14px;
+          height: 14px;
+        }
+      }
+    }
+  }
+}
